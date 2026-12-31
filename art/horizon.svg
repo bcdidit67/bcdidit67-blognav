@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <title>山城电波 · 日落与月夜</title>
+  <style>
+    :root {
+      --zenith:#467ed2; --blue:#99c9f5; --haze:#ffc8b5; --horizon:#ffa47c;
+      --glow:#ffd291; --cloud:#fffbeb; --cloud-shadow:#9386bc;
+      --ridge:#b69cc2; --hill:#7c88ba; --valley:#fbb6ad;
+      --distant:#8585ab; --city:#596f9e; --city-base:#887f9f;
+      --edge:#fec4a6; --steel:#475e8c; --near:#324d7b; --roof:#203960;
+      --water:#f8bca9; --deep:#5788bc; --shine:#fff6be; --windows:.46;
+    }
+    .night {display:none}
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --zenith:#0b1639; --blue:#233e79; --haze:#6274b0; --horizon:#cd90ac;
+        --glow:#a9cffe; --cloud:#a7c9fb; --cloud-shadow:#132d68;
+        --ridge:#44588e; --hill:#33477d; --valley:#a9759a;
+        --distant:#3b4774; --city:#203460; --city-base:#313966;
+        --edge:#91a9e0; --steel:#1b2c52; --near:#102244; --roof:#091731;
+        --water:#786999; --deep:#172e59; --shine:#b9dcff; --windows:.87;
+      }
+      .day {display:none}
+      .night {display:inline}
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="var(--zenith)"/><stop offset=".30" stop-color="var(--blue)"/>
+      <stop offset=".53" stop-color="var(--haze)"/><stop offset=".68" stop-color="var(--horizon)"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="var(--glow)"/><stop offset=".28" stop-color="var(--glow)" stop-opacity=".66"/>
+      <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" x2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="var(--valley)" stop-opacity="0"/><stop offset="1" stop-color="var(--valley)"/>
+    </linearGradient>
+    <linearGradient id="blocks" x2="0" y2="1">
+      <stop stop-color="var(--city)"/><stop offset="1" stop-color="var(--city-base)"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="var(--water)"/><stop offset=".87" stop-color="var(--deep)"/>
+    </linearGradient>
+    <radialGradient id="beacon">
+      <stop stop-color="#ff674e"/><stop offset="1" stop-color="#ff5247" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lights" width="71" height="38" patternUnits="userSpaceOnUse">
+      <path stroke="#ffde9c" stroke-width="2.6" d="M1 3h7m13 0h3m15 0h4M7 20h4m3 0h11m25 9h4m3 0h6M32 12h5m-17 17h3"/>
+      <path stroke="#fff4de" stroke-width="2" d="M26 3h4m17 9h3m12 0h6M34 29h5M1 29h3m41-9h8"/>
+      <path stroke="#9ed7ff" stroke-width="2.5" d="M11 12h9m17 8h3m16-17h10M29 29h3M1 12h3"/>
+    </pattern>
+    <pattern id="stars" width="349" height="171" patternUnits="userSpaceOnUse" fill="#ebf7ff">
+      <circle cx="23" cy="45" r="1"/><circle cx="47" cy="114" r=".7"/><circle cx="126" cy="83" r="1.3"/>
+      <circle cx="27" cy="160" r=".8"/><circle cx="318" cy="59" r=".7"/><circle cx="91" cy="39" r=".8"/>
+      <circle cx="302" cy="119" r="1.2"/><circle cx="170" cy="92" r=".6"/><circle cx="191" cy="22" r="1.1"/>
+      <circle cx="219" cy="139" r=".9"/><circle cx="157" cy="158" r=".9"/><circle cx="262" cy="88" r=".9"/>
+    </pattern>
+    <g id="district">
+      <path d="M0 0v-16h8v-7h5v7h5v6h9v-20h13v15h7v-4h5v-14h13v16h9v4h12v-15h6v-4h3v4h8v18h5v-7h9v-9h10v8h6v-22h8v3h4v18h7v-4h12v13h7v-8h9V0Z"/>
+      <path stroke="var(--distant)" d="M16-12v-20m41 5v-13m77 5v-16m5 13v-8m20 28v-17"/>
+    </g>
+    <path id="buildings" d="M0 398V302h55v24h31v-37h26v26h38v12h25v-49h5v-8h22v8h6v44h23v-20h21v29h41v-14h5v-13h20v13h6v30h14v-24h24v24h22v-12h16v-23h6v-8h15v8h7v42h20v-14h18v12h12v-26h26v21h21v-9h27v15h16v-10h17v10h28v-23h15v8h6v14h15v-8h19v-36h5v-5h12v5h7v23h16v-12h24v17h17v-13h37v11h20v-30h28v12h16v-35h4v-5h22v5h5v45h21v-26h33v16h53v96Z"/>
+    <path id="nearby" d="M0 460V358h35v-24h43v34h38v-29h34v38h6v-17h23v6h22v-30h9v-8h30v8h4v27h37v29h12v-16h22v-12h24v21h37v-7h23v21h29v-12h30v17h-31v5h-54v6h-45v8h-88v9h-81v18ZM960 446V309h-35v26h-34v-9h-14v-4h-29v37h-23v-10h-20v24h-27v-11h-32v19h-19v-6h-12v-6h-25v24h-29v9h32v6h47v8h34v5h48v11h40v14Z"/>
+    <g id="aerial" stroke="currentColor" stroke-linecap="square">
+      <path d="M0 0v-96m-28 18 60-13" stroke-width="2.7"/>
+      <path d="m-24-88 6 17m5-18 5 15m6-17 5 15m6-17 5 14m6-16 5 14m4-16 5 14M-12-7 0-58 12-7" stroke-width="1.6"/>
+    </g>
+    <g id="railing" stroke="var(--roof)">
+      <path d="M0 0v-27h185V0M0-19h185" stroke-width="3"/>
+      <path d="M23 0v-27M46 0v-27M69 0v-27M92 0v-27M115 0v-27M138 0v-27M161 0v-27" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h960v540H0z"/>
+  <g class="day">
+    <ellipse cx="591" cy="252" rx="381" ry="187" fill="url(#light)"/>
+    <circle cx="591" cy="252" r="106" fill="url(#light)" opacity=".68"/>
+    <circle cx="591" cy="252" r="49" fill="#fffef2"/>
+    <path d="M157 260 569 102 159 266Zm55-14 358-142-353 143Z" fill="url(#trail)" opacity=".84"/>
+    <path transform="translate(579 99) rotate(-21)" d="M-10-1h5l-4-7h2l8 7h6q5 1 0 2H1l-8 7h-2l4-7h-5l-3 2h-1l1-3-1-3h1Z" fill="#f9fcff"/>
+  </g>
+  <g class="night">
+    <path d="M0 0h960v244H0z" fill="url(#stars)" opacity=".72"/>
+    <circle cx="589" cy="164" r="112" fill="url(#light)" opacity=".22"/>
+    <path d="M598 129a36 36 0 1 0 26 50 33 33 0 0 1-26-50" fill="#fff9e8"/>
+    <path d="m241 157 220-85-47 20Z" fill="url(#trail)" opacity=".82"/>
+    <g fill="#f1fbff"><circle cx="460" cy="72" r="1.7"/><circle cx="705" cy="130" r="1.8"/><circle cx="874" cy="79" r="1.4"/></g>
+  </g>
+  <!-- Thin cloud banks, lit from below. -->
+  <g fill="var(--cloud)" opacity=".53">
+    <path d="M0 127q36 6 84 4l-33-6 154 22-16-5 114 19-174-15-26 2L0 139ZM960 81l-68 15 14-7-74 17-41 5-101 24 141-19-11 4 103-16 37-2Z"/>
+    <path d="m960 159-166 22 43-2-146 21 250-21-122 5 141-12ZM0 204l243 16-17-4 228 24-152-10 23 4L0 226Z"/>
+    <path d="m277 193 101-1 93 5-56-5 122 7-162-2ZM619 222l156-12-25 5-66 3ZM468 256l52 1 54 4-82-1Z"/>
+  </g>
+  <path fill="var(--cloud-shadow)" opacity=".23" d="M0 186l235 24-52-2 169 19-186-15-39 2L0 208ZM960 156l-133 17 20-5-84 16 121-14 76-3ZM665 233l125-14 97-3-105 8Z"/>
+  <!-- Overlapping ranges leave a low pass below the sun. -->
+  <path fill="var(--ridge)" d="M0 183l47 11 16-2 35 13 29 1 50 24 38 5 36-19 22 3 15-8 19 5 20-4 53 25 10-2 18 10 15-1 41 23 19-6 16 2 29 15 29 3 18 9 30-13 21 1 18-10 16 1 39-21 13 2 35-13 11 6 8-3 21 8 20-6 39-27 18-1 24-19 12 4 28-7 26 9 28-8 44-24v186H0Z"/>
+  <path fill="var(--hill)" d="M0 243l56-6 50 17 32 1 21 12 23-2 16 6 30 2 44 16 29-4 23 5 20-4 40 8 49-9 46 19 21-1 29 6 37-9 36 8 32-15 39-2 28-20 20 4 26-5 46 4 40-19 16 2 39-24 22-3 26-17 19-1 29-11 50 14v149H0Z"/>
+  <path fill="url(#mist)" d="M0 270h960v97H0z"/>
+  <g fill="var(--distant)" transform="translate(0 367)">
+    <use href="#district"/><use href="#district" transform="translate(180) scale(1 1.6)"/>
+    <use href="#district" x="360"/><use href="#district" transform="translate(540) scale(1 .86)"/>
+    <use href="#district" transform="translate(720) scale(1 1.45)"/><use href="#district" x="900"/>
+  </g>
+  <!-- The mast, two observation decks, cross bracing and the navigation lights. -->
+  <g transform="translate(779)" fill="var(--steel)">
+    <path d="M-1 93h2l1 32h2v29h2v36l3 12v32l6 61 18 71h-9L9 301l-6-71h-6l-6 71-15 65h-9l18-71 6-61v-32l3-12v-36h2v-29h2Z"/>
+    <path stroke="var(--edge)" stroke-width="2" d="M-3 126v24m-2 6v33m-3 32-7 76-16 62"/>
+    <path d="M-10 240 11 259l-23 24 26 24-31 24 40 24m-13-115-21 19 23 24-26 24 31 24-40 24" stroke="var(--steel)" stroke-width="2.7" fill="none"/>
+    <path d="M-11 166h22v4h-22zm-1 21h24v6h-24zM-23 210h46v6l-10 8h-26l-10-8Zm5 15h36v7h-36zm-3 68h42v8h-42z"/>
+    <path d="M-18 210v-5h36v5m-34 81v-4h32v4" stroke="var(--steel)" stroke-width="2"/>
+    <path stroke="#ffd697" stroke-width="2.3" stroke-dasharray="5 2" d="M-21 215h42m-39 82h36"/>
+    <path d="M0 103v15m0 14v7m0 13v9" stroke="#eb836b" stroke-width="4"/>
+    <g class="night"><circle cy="92" r="12" fill="url(#beacon)"/><circle cx="-21" cy="209" r="7" fill="url(#beacon)"/><circle cx="21" cy="209" r="7" fill="url(#beacon)"/></g>
+    <g fill="#ff6d57"><circle cy="92" r="2.6"/><circle cx="-21" cy="209" r="1.8"/><circle cx="21" cy="209" r="1.8"/></g>
+  </g>
+  <use href="#buildings" fill="url(#blocks)"/>
+  <use href="#buildings" fill="url(#lights)" opacity="var(--windows)"/>
+  <path d="M175 278h33M400 312h28M478 326h26M668 308h24M806 304h28M854 276h22" stroke="var(--edge)" stroke-width="2"/>
+  <path d="M0 385h960v155H0Z" fill="url(#water)"/>
+  <g stroke-linecap="round" stroke="var(--shine)">
+    <path opacity=".85" stroke-width="2" d="M501 389h124m-92 3h120m-143 3h76m13 1h20m-84 4h98m-61 4h54m-137 2h52m10 3h62m-39 2h53m-76 5h23m-52 18h76m12-3h24m-80 9h73m-135 4h31m13 6h49m16-2h28m-102 11h90m-48 7h25m-88 5h53m32 3h40"/>
+    <path opacity=".43" stroke-width="3" d="M481 415h20m-66 26h50m174-30h82m-67 26h19m-5 13h32m-321 4h55m-98 16h83m142 18h83m-192 11h73m26 14h25"/>
+  </g>
+  <use href="#nearby" fill="var(--near)"/>
+  <use href="#nearby" fill="url(#lights)" opacity="var(--windows)"/>
+  <path fill="var(--near)" d="M196 421h657v6H196Zm151 5h15v26h-15zm138 0h12v20h-12zm143 0h12v20h-12zm144 0h14v28h-14z"/>
+  <path d="M274 420h542" stroke="var(--edge)" stroke-width="2"/>
+  <path d="M321 419h443" stroke="#ffe2aa" stroke-width="3" stroke-dasharray="4 36"/>
+  <path fill="var(--steel)" d="M0 432h151v-7h84v12h86v14h45v-5h38v12h38v18h33v37H0ZM960 403H822v19h-41v17h-59v19h-30v13h-38v19h-34v50h340Z"/>
+  <g color="var(--roof)">
+    <use href="#aerial" transform="translate(303 466) scale(.68)"/>
+    <use href="#aerial" transform="translate(897 399) scale(-1.2 1.2)"/>
+    <use href="#railing" x="754" y="447"/><use href="#railing" x="135" y="473"/>
+    <path d="M0 395h87v-33h14v33h33v73h125v-10h62v17h41v14h51v22h84v29H0ZM960 379h-91v22h-33v43h-94v20h-31v23h-35v15h-69v18h-49v20h402Z" fill="currentColor"/>
+    <path d="M0 340Q108 395 304 412M0 355q164 57 304 62M897 327q30-7 73-39m-73 47q39-9 73-32" stroke="currentColor" stroke-width="2"/>
+    <path d="M123 465h210m404-20h112m-20-44h80m-55-22h106" stroke="currentColor" stroke-width="6"/>
+    <path stroke="var(--edge)" opacity=".6" stroke-width="2" d="M139 462h107m18 0h34m444-20h83m35-66h76"/>
+    <path stroke="#ffce8e" opacity="var(--windows)" stroke-width="8" d="M207 495h10m3 0h10m33 0h10m514-27h15m4 0h15m92-63h12m4 0h12"/>
+  </g>
+</svg>

@@ -1,13 +1,134 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>最小的可运行HTML</title>
-    <!-- 最小但完整，符合现代标准 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f9ff">
+  <meta name="description" content="bcdidit67 的个人主页。用AI开发的穷初中生，正在尝试学习 Linux。看看我的 DroidSMB 和收藏的玩机网站。">
+  <title>bcdidit67</title>
+  <link rel="icon" href="./art/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./art/horizon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/material.js"></script>
+  <script defer src="./sites.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./directory.js"></script>
+  <script defer src="./personalize.js"></script>
 </head>
 <body>
-    <h1>你好，世界！</h1>
-    <p>这是一个最小的、能正常运行的 HTML 文档。</p>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="bcdidit67 首页"><img src="./art/logo.svg" alt="">bcdidit67</a>
+    <div class="tools">
+      <m3e-icon-button id="settings" aria-label="外观设置" title="外观设置"><i data-icon="palette"></i></m3e-icon-button>
+      <m3e-icon-button id="mode" aria-label="切换到深色" title="切换到深色"><i data-icon="dark_mode"></i></m3e-icon-button>
+      <button class="avatar" title="点一点，换个形状" aria-label="头像，点击变换形状，连点五次打开终端">
+        <m3e-shape name="12-sided-cookie"><img src="./avatar.png" alt="bcdidit67 的头像"></m3e-shape>
+      </button>
+    </div>
+  </header>
+  <aside>
+    <m3e-nav-rail mode="compact" aria-label="主导航"></m3e-nav-rail>
+    <m3e-icon-button id="console" title="模拟终端" aria-label="模拟终端"><i data-icon="terminal"></i></m3e-icon-button>
+  </aside>
+  <m3e-nav-bar mode="compact" aria-label="主导航"></m3e-nav-bar>
+  <main id="main" tabindex="-1">
+    <section id="home" class="page" aria-label="首页">
+      <div class="hero">
+        <img class="landscape" src="./art/horizon.svg" alt="远山与城市天际线上的通信塔" fetchpriority="high">
+        <div class="intro">
+          <div class="hello">你好，我是<img src="./art/waving-hand.svg" alt="挥手"></div>
+          <h1>bcdidit67</h1>
+          <p>用AI开发的穷初中生<br>正在尝试学习 Linux</p>
+          <div class="social">
+            <m3e-button variant="filled" href="https://github.com/bcdidit67" target="_blank" rel="noopener noreferrer"><img slot="icon" class="inverse" src="./art/github.svg" alt="">GitHub</m3e-button>
+            <m3e-button variant="tonal" id="bilibili" href="https://space.bilibili.com/3706970194316033" target="_blank" rel="noopener noreferrer"><img slot="icon" src="./art/bilibili.svg" alt="">哔哩哔哩</m3e-button>
+            <m3e-button variant="tonal" id="coolapk" href="https://www.coolapk.com/u/39811625" target="_blank" rel="noopener noreferrer"><img slot="icon" src="./art/coolapk.svg" alt="">酷安</m3e-button>
+          </div>
+        </div>
+      </div>
+      <div class="home-panels">
+        <section>
+          <div class="section-head"><h2><i data-icon="folder-fill"></i>精选项目</h2></div>
+          <a class="project-tile" href="#/projects">
+            <m3e-ripple></m3e-ripple>
+            <div class="project-copy">
+              <h3>DroidSMB</h3>
+              <p>把 Android 手机上的文件夹<br>共享给局域网内的电脑。</p>
+              <span class="project-cta">查看项目 <i data-icon="arrow_forward"></i></span>
+            </div>
+            <img src="./art/share.svg" alt="" class="project-art">
+          </a>
+        </section>
+        <section>
+          <div class="section-head"><h2><i data-icon="widgets-fill"></i>快速访问</h2><a href="#/nav">全部导航 <i data-icon="arrow_forward"></i></a></div>
+          <div id="shortcuts"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="nav" class="page" hidden aria-label="网址导航">
+      <div class="page-title"><h1>网址导航</h1><m3e-button variant="tonal" id="new-link"><i data-icon="add" slot="icon"></i>添加网址</m3e-button></div>
+      <div class="search-line">
+        <form id="find" role="search">
+          <label for="query"><i data-icon="search"></i></label>
+          <input id="query" type="search" autocomplete="off" placeholder="搜索网站、项目或关键词" aria-label="搜索网站、项目或关键词" maxlength="150">
+          <select id="engine" aria-label="搜索范围"><option value="local">站内</option><option value="bing">必应</option><option value="google">Google</option><option value="baidu">百度</option><option value="ddg">DuckDuckGo</option><option value="github">GitHub</option><option value="bili">哔哩哔哩</option></select>
+          <button type="submit" class="go" aria-label="搜索"><i data-icon="arrow_forward"></i></button>
+        </form>
+        <m3e-icon-button id="layout" aria-label="切换列表视图"></m3e-icon-button>
+        <m3e-icon-button id="options" title="导航选项" aria-label="导航选项"><i data-icon="tune"></i></m3e-icon-button>
+      </div>
+      <div id="filters" class="chips" role="group" aria-label="网站分类"></div>
+      <div id="results"></div>
+    </section>
+
+    <section id="t2" class="page" hidden aria-label="T2 Linux 专区">
+      <a class="back" href="#/nav"><i data-icon="arrow_back"></i>网址导航</a>
+      <div class="t2-banner">
+        <div><h1>T2 Linux</h1><p>在搭载 Apple T2 芯片的 Intel Mac 上运行 Linux。</p></div>
+        <img src="./art/linux-tux.svg" alt="">
+      </div>
+      <div id="t2-links"></div>
+    </section>
+
+    <section id="projects" class="page" hidden aria-label="项目">
+      <a class="back" href="#/"><i data-icon="arrow_back"></i>首页</a>
+      <article class="detail-hero">
+        <div>
+          <h1>DroidSMB</h1>
+          <p>不用数据线，在电脑上访问 Android 手机上的共享文件夹。</p>
+          <div class="tags"><span>Android 8.0+</span><span>ARM64</span><span>SMB 2 / 3</span><span>实验性 · 0.1a</span></div>
+          <div class="project-links">
+            <m3e-button variant="filled" href="https://github.com/bcdidit67/DroidSMB" target="_blank" rel="noopener noreferrer"><img class="inverse" slot="icon" src="./art/github.svg" alt="">查看源码</m3e-button>
+            <m3e-button variant="tonal" href="https://github.com/bcdidit67/DroidSMB#开始共享" target="_blank" rel="noopener noreferrer">使用说明<i data-icon="north_east" slot="trailing-icon"></i></m3e-button>
+          </div>
+        </div>
+        <img class="project-art" src="./art/share.svg" alt="手机与电脑共享文件">
+      </article>
+      <div class="features">
+        <article><i data-icon="folder_shared"></i><h2>只共享选中的目录</h2><p>选择一个文件夹，再从同一局域网的电脑连接它。默认使用应用自己的共享目录。</p></article>
+        <article><i data-icon="lan"></i><h2>默认端口免 Root</h2><p>通过 PRoot 运行 Debian 和 Samba。使用 4450 端口无需 Android Root，电脑端需支持自定义端口。</p></article>
+        <article><i data-icon="terminal"></i><h2>终端和日志</h2><p>在应用内管理 Debian、检查服务状态，也可按需启用 SSH 远程终端。</p></article>
+      </div>
+      <p class="project-note">目前提供源码，请在可信局域网内用非重要文件测试。<br>2026 年 12 月 30 日开源 · GPL-2.0-or-later</p>
+    </section>
+
+    <section id="blog" class="page" hidden aria-label="博客">
+      <div class="empty-blog">
+        <button id="empty-folder" aria-label="打开空文件夹"><m3e-shape name="12-sided-cookie"></m3e-shape><i data-icon="folder-fill"></i></button>
+        <h1>没有</h1>
+      </div>
+    </section>
+    <section id="not-found" class="page" hidden><div class="empty-blog"><h1>404</h1><a class="back" href="#/"><i data-icon="arrow_back"></i>返回首页</a></div></section>
+    <footer><span>© 2026 bcdidit67</span><span class="wave" aria-hidden="true"></span><a href="https://github.com/bcdidit67/bcdidit67-blognav" target="_blank" rel="noopener noreferrer">本站源码<i data-icon="north_east"></i></a></footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <header><h2 id="sheet-title"></h2><m3e-icon-button aria-label="关闭" id="dismiss"><i data-icon="close"></i></m3e-icon-button></header>
+    <div id="body"></div>
+    <div id="sheet-message" aria-live="polite"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>本网站需要 JavaScript 才能使用导航和交互。<a href="https://github.com/bcdidit67">访问我的 GitHub</a></noscript>
 </body>
 </html>
