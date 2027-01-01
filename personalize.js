@@ -99,7 +99,7 @@
     const commands = {
       help:'whoami · cat status · ls · ls projects · ls blog · date · clear · exit\n也许可以试试 sudo apt install money',
       whoami:'用AI开发的穷初中生', 'cat status':'正在尝试学习 Linux',
-      ls:'status   projects/   blog/', 'ls projects':'DroidSMB', 'ls blog':'没有',
+      ls:'status   projects/   blog/', 'ls projects':'DroidSMB', 'ls blog':posts.length ? posts.map(p => p.title).join(' / ') : '没有',
       'sudo apt install money':'E: Unable to locate package money',
     };
     function print(line) {

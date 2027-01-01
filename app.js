@@ -4,6 +4,10 @@ const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector
 const escapeText = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const icon = (name, slot = '') => `<svg ${slot ? `slot="${slot}"` : ''} class="icon" aria-hidden="true" viewBox="0 -960 960 960">${Material.icons[name] || Material.icons.link}</svg>`;
 const picture = name => `<img alt="" src="./art/${name}.svg">`;
+const photo = (name, alt = '', attrs = '') => {
+  const src = typeof embeddedArt !== 'undefined' && embeddedArt[name] ? embeddedArt[name] : `./art/${name}.jpg`;
+  return `<img src="${src}" alt="${escapeText(alt)}"${attrs ? ' ' + attrs : ''}>`;
+};
 const external = 'target="_blank" rel="noopener noreferrer"';
 const sheet = $('#sheet');
 const sheetBody = $('#body');
@@ -71,10 +75,13 @@ for (const bar of $$('m3e-nav-bar, m3e-nav-rail')) {
 
 let page = '';
 const positions = new Map();
+let activeTransition = null;
 function route() {
   const key = location.hash.slice(2) || 'home';
   if (location.hash === '#main') { $('#main').focus(); return; }
-  const next = key === 'nav/t2' ? 't2' : Object.hasOwn(routes, key) ? key : 'not-found';
+  const next = key === 'nav/t2' ? 't2'
+    : key.startsWith('blog/') ? (posts.some(post => post.slug === key.slice(5)) ? 'blog' : 'not-found')
+    : Object.hasOwn(routes, key) ? key : 'not-found';
   const tab = next === 't2' ? 'nav' : next;
   if (sheet.open) sheet.close();
   const previous = page;
@@ -92,8 +99,10 @@ function route() {
     if (previous) $('#main').focus({preventScroll: true});
     window.scrollTo(0, previous === 't2' && next === 'nav' ? positions.get('nav') || 0 : 0);
   };
-  if (previous && document.startViewTransition && !isReduced()) document.startViewTransition(change);
-  else change();
+  if (previous && document.startViewTransition && !isReduced() && !activeTransition) {
+    activeTransition = document.startViewTransition(change);
+    activeTransition.finished.finally(() => { activeTransition = null; }).catch(() => {});
+  } else change();
 }
 history.scrollRestoration = 'manual';
 $('.skip').onclick = e => { e.preventDefault(); $('#main').focus(); };

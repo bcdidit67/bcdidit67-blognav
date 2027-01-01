@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./vendor/material.js"></script>
   <script defer src="./sites.js"></script>
+  <script defer src="./posts.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./directory.js"></script>
   <script defer src="./personalize.js"></script>
+  <script defer src="./blog.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到内容</a>
@@ -115,7 +117,15 @@
     </section>
 
     <section id="blog" class="page" hidden aria-label="博客">
-      <div class="empty-blog">
+      <div id="blog-list">
+        <header class="blog-head">
+          <h1>博客</h1>
+          <p>折腾记录与踩坑笔记。</p>
+        </header>
+        <div id="post-list"></div>
+      </div>
+      <article id="blog-post" class="post" hidden></article>
+      <div id="empty-blog" class="empty-blog" hidden>
         <button id="empty-folder" aria-label="打开空文件夹"><m3e-shape name="12-sided-cookie"></m3e-shape><i data-icon="folder-fill"></i></button>
         <h1>没有</h1>
       </div>

@@ -1,7 +1,7 @@
 Brand icons from SVG Logos (Gil Barbara, https://github.com/gilbarbara/logos)
 and Simple Icons (https://github.com/simple-icons/simple-icons) via Iconify,
 CC0-1.0. Some icons have been recolored. Trademarks belong to their owners.
-The avatar is the site owner's supplied GitHub profile picture.
+The avatar and blog photos (including art/blog-watch-unlock.jpg) are supplied by the site owner.
 
 Coolapk: official CA mark from https://static.coolapk.com/static/web/v8/img/coolapk.svg
 on a green tile based on https://static.coolapk.com/static/web/v8/images/header-logo.png.
